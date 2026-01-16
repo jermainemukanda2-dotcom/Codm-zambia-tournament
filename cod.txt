@@ -1,0 +1,42 @@
+function register() {
+    const username = document.getElementById("username").value;
+    const phone = document.getElementById("phone").value;
+    const reference = document.getElementById("reference").value;
+    const status = document.getElementById("status");
+    const list = document.getElementById("playerList");
+
+    if (!username || !phone || !reference) {
+        status.innerText = "❌ Fill in all fields";
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.innerHTML = `
+        ⏳ <strong>${username}</strong><br>
+        📱 ${phone}<br>
+        🧾 Ref: ${reference}<br><br>
+        <button class="admin-btn approve" onclick="approve(this)">Approve</button>
+        <button class="admin-btn reject" onclick="reject(this)">Reject</button>
+    `;
+
+    list.appendChild(li);
+
+    status.innerText = "✅ Registration submitted (Pending approval)";
+    status.style.color = "#22c55e";
+
+    document.getElementById("username").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("reference").value = "";
+}
+
+function approve(button) {
+    const li = button.parentElement;
+    li.className = "approved";
+    li.innerHTML = "✅ APPROVED<br>" + li.innerText;
+}
+
+function reject(button) {
+    const li = button.parentElement;
+    li.className = "rejected";
+    li.innerHTML = "❌ REJECTED<br>" + li.innerText;
+}

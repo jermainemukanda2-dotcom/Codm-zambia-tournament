@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fake TikTok Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #000;
+      color: white;
+    }
+    .followers {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ff0050;
+    }
+    .username {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="username">@acenevertheless</div>
+<div class="followers">Followers: 1,000,000</div>
+
+</body>
+</html>
